@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mesa em Dia — Sua Alimentação Organizada</title>
+  <!-- Google Fonts: Inter e Newsreader (serifa elegante) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --verde: #0F8B6D;
+      --verde-escuro: #0B4F43;
+      --verde-claro: #DDF3EA;
+      --dourado: #C8A951;
+      --grafite: #2E3436;
+      --cinza: #66706B;
+      --cinza-claro: #F4F6F5;
+      --branco: #FFFFFF;
+      --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+      --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+      --radius: 16px;
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--grafite);
+      background-color: #f8faf9;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .serif { font-family: 'Newsreader', serif; }
+
+    /* Header & Nav */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      z-index: 1000;
+      border-bottom: 1px solid rgba(0,0,0,0.05);
+      transition: var(--transition);
+    }
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--verde-escuro);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .logo span { color: var(--dourado); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; align-items: center; }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--grafite);
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: var(--transition);
+    }
+    .nav-links a:hover { color: var(--verde); }
+    
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.8rem 1.6rem;
+      border-radius: 99px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: var(--transition);
+      cursor: pointer;
+      border: none;
+      font-size: 0.95rem;
+    }
+    .btn-primary { background: var(--verde); color: var(--branco); }
+    .btn-primary:hover { background: var(--verde-escuro); transform: translateY(-2px); box-shadow: var(--shadow-sm); }
+    .btn-gold { background: var(--dourado); color: var(--verde-escuro); }
+    .btn-gold:hover { background: #b89843; transform: translateY(-2px); }
+    .btn-outline { border: 2px solid var(--verde); color: var(--verde); background: transparent; }
+    .btn-outline:hover { background: var(--verde-claro); }
+
+    /* Hero Section */
+    .hero {
+      padding: 160px 2rem 100px;
+      background: linear-gradient(135deg, rgba(11,79,67,0.95), rgba(15,139,109,0.85)), url('https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&q=80') center/cover;
+      color: var(--branco);
+      min-height: 90vh;
+      display: flex;
+      align-items: center;
+    }
+    .hero-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    .hero-text h1 { font-size: clamp(3rem, 5vw, 4.5rem); line-height: 1.1; margin-bottom: 1.5rem; font-weight: 400; }
+    .hero-text p { font-size: 1.25rem; opacity: 0.9; margin-bottom: 2rem; max-width: 600px; font-weight: 300; }
+    .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
+    
+    .hero-card {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 2.5rem;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-lg);
+    }
+    .hero-card h3 { font-size: 1.8rem; margin-bottom: 1rem; color: var(--dourado); }
+    .hero-card ul { list-style: none; margin-bottom: 1.5rem; }
+    .hero-card li { margin-bottom: 0.8rem; display: flex; align-items: center; gap: 0.8rem; }
+    .hero-card li::before { content: "✓"; color: var(--dourado); font-weight: bold; }
+
+    /* Features / Transformação */
+    .section { padding: 100px 2rem; max-width: 1200px; margin: 0 auto; }
+    .section-title { text-align: center; margin-bottom: 4rem; }
+    .section-title .eyebrow { color: var(--verde); text-transform: uppercase; letter-spacing: 0.15em; font-size: 0.85rem; font-weight: 700; }
+    .section-title h2 { font-size: 2.8rem; color: var(--verde-escuro); margin-top: 0.5rem; }
+
+    .transform-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 2rem; }
+    .transform-card { padding: 2.5rem; border-radius: var(--radius); border: 1px solid #e2e8e5; }
+    .transform-card.before { background: #fff5f5; border-color: #fecdd3; }
+    .transform-card.after { background: var(--verde-claro); border-color: #a7f3d0; }
+    .transform-card h3 { font-size: 1.8rem; margin-bottom: 1.5rem; }
+    .transform-card ul { list-style: none; }
+    .transform-card li { margin-bottom: 1rem; display: flex; align-items: center; gap: 0.8rem; }
+
+    /* Interactive Quiz Widget */
+    .quiz-container {
+      background: var(--branco);
+      padding: 3rem;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-lg);
+      border: 1px solid #e3e9e6;
+      margin-top: 3rem;
+    }
+    .quiz-step { display: none; }
+    .quiz-step.active { display: block; animation: fadeIn 0.4s ease; }
+    .quiz-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin: 2rem 0; }
+    .quiz-btn {
+      padding: 1.2rem;
+      border: 2px solid #e2e8e5;
+      background: var(--branco);
+      border-radius: var(--radius);
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--grafite);
+      transition: var(--transition);
+      text-align: center;
+    }
+    .quiz-btn:hover, .quiz-btn.selected { border-color: var(--verde); background: var(--verde-claro); color: var(--verde-escuro); }
+
+    /* Plans / Pricing */
+    .plans-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+    .plan-card {
+      background: var(--branco);
+      border-radius: var(--radius);
+      padding: 2.5rem;
+      border: 1px solid #e2e8e5;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      transition: var(--transition);
+    }
+    .plan-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-lg); }
+    .plan-card.featured { border: 2px solid var(--dourado); }
+    .badge-featured {
+      position: absolute;
+      top: -15px;
+      right: 25px;
+      background: var(--dourado);
+      color: var(--verde-escuro);
+      font-weight: 700;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 99px;
+    }
+    .plan-card h3 { font-size: 1.8rem; color: var(--verde-escuro); }
+    .plan-price { font-size: 2.5rem; font-weight: 700; color: var(--verde-escuro); margin: 1.5rem 0; }
+    .plan-price span { font-size: 1rem; font-weight: 400; color: var(--cinza); }
+    .plan-features { list-style: none; margin-bottom: 2rem; }
+    .plan-features li { margin-bottom: 0.8rem; display: flex; align-items: center; gap: 0.5rem; }
+
+    /* Testimonials */
+    .testimonials { background: var(--cinza-claro); padding: 100px 2rem; }
+    .testimonial-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; max-width: 1200px; margin: 0 auto; }
+    .testimonial-card { background: var(--branco); padding: 2rem; border-radius: var(--radius); box-shadow: var(--shadow-sm); }
+    .testimonial-card p { font-style: italic; margin-bottom: 1.5rem; color: var(--cinza); }
+    .testimonial-author { display: flex; align-items: center; gap: 1rem; }
+    .avatar { width: 50px; height: 50px; border-radius: 50%; background: #ccc; }
+
+    /* Footer & Modal */
+    footer { background: var(--verde-escuro); color: var(--branco); padding: 60px 2rem 30px; }
+    .footer-container { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 3rem; margin-bottom: 40px; }
+    .footer-bottom { text-align: center; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 30px; font-size: 0.85rem; opacity: 0.7; }
+
+    /* Modal Checkout / Lead */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.6);
+      backdrop-filter: blur(5px);
+      z-index: 2000;
+      justify-content: center;
+      align-items: center;
+    }
+    .modal-content {
+      background: var(--branco);
+      padding: 3rem;
+      border-radius: var(--radius);
+      width: min(500px, 90%);
+      position: relative;
+      animation: fadeIn 0.3s ease;
+    }
+    .close-modal { position: absolute; top: 20px; right: 20px; font-size: 1.5rem; cursor: pointer; border: none; background: none; }
+    .form-group { margin-bottom: 1.2rem; }
+    .form-group label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.4rem; }
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 0.8rem;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 768px) {
+      .hero-container, .transform-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .hero-text h1 { font-size: 2.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header / Navigation -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="logo">Mesa <span>em Dia</span></a>
+      <ul class="nav-links">
+        <li><a href="#como-funciona">Como Funciona</a></li>
+        <li><a href="#diagnostico">Diagnóstico</a></li>
+        <li><a href="#planos">Planos</a></li>
+        <li><a href="#depoimentos">Depoimentos</a></li>
+      </ul>
+      <a href="#diagnostico" class="btn btn-primary">Organizar Minha Rotina</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-container">
+      <div class="hero-text">
+        <h1 class="serif">Não vendemos refeições.<br>Organizamos a sua rotina.</h1>
+        <p>A solução de organização alimentar por assinatura com planejamento, personalização e entrega programada para você viver com mais tempo e tranquilidade.</p>
+        <div class="hero-cta">
+          <a href="#diagnostico" class="btn btn-gold">Montar Meu Plano Ideal</a>
+          <a href="#como-funciona" class="btn btn-outline" style="color:white; border-color:white;">Entender o Sistema</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <h3>Sua Semana Organizada</h3>
+        <ul>
+          <li>Zero tempo gasto em supermercados</li>
+          <li>Refeições equilibradas por nutricionistas</li>
+          <li>Entrega única ou programada na sua porta</li>
+          <li>Cardápio personalizado e sem repetição</li>
+        </ul>
+        <button onclick="openModal('Geral')" class="btn btn-primary" style="width:100%; text-align:center;">Agendar Diagnóstico Gratuito</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Seção A Transformação (Antes x Depois) -->
+  <section class="section" id="como-funciona">
+    <div class="section-title">
+      <span class="eyebrow">Transformação Real</span>
+      <h2 class="serif">A diferença entre improvisar e ter a Mesa em Dia</h2>
+    </div>
+    <div class="transform-grid">
+      <div class="transform-card before">
+        <h3 class="serif" style="color:#e11d48;">Sem a Mesa em Dia ❌</h3>
+        <ul>
+          <li><strong>Decisões sob estresse:</strong> "O que vou comer hoje?" às 20h.</li>
+          <li><strong>Gastos imprevisíveis:</strong> Pedidos avulsos de delivery caros.</li>
+          <li><strong>Desperdício de alimentos:</strong> Compras de mercado estragando na geladeira.</li>
+          <li><strong>Cansaço mental:</strong> Horas planejando, cozinhando e lavando louça.</li>
+        </ul>
+      </div>
+      <div class="transform-card after">
+        <h3 class="serif" style="color:var(--verde-escuro);">Com a Mesa em Dia 🌿</h3>
+        <ul>
+          <li><strong>Zero decisão:</strong> Geladeira cheia e refeições prontas.</li>
+          <li><strong>Custo previsível:</strong> Assinatura mensal que cabe no orçamento.</li>
+          <li><strong>Desperdício zero:</strong> Porções exatas para a sua semana.</li>
+          <li><strong>Mais tempo livre:</strong> Até 8 horas recuperadas semanalmente.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Quiz Widget (Diagnóstico do ICP) -->
+  <section class="section" id="diagnostico" style="background: var(--cinza-claro); border-radius: var(--radius);">
+    <div class="section-title">
+      <span class="eyebrow">Diagnóstico em 30 Segundos</span>
+      <h2 class="serif">Descubra a estrutura ideal para a sua rotina</h2>
+    </div>
+    <div class="quiz-container">
+      <!-- Step 1 -->
+      <div class="quiz-step active" id="step-1">
+        <h3>1. Qual é o seu principal objetivo atual?</h3>
+        <div class="quiz-options">
+          <button class="quiz-btn" onclick="selectOption(1, 'Ganhar Tempo')">Ganhar Tempo no Dia a Dia</button>
+          <button class="quiz-btn" onclick="selectOption(1, 'Alimentação Saúdavel')">Comer de Forma Mais Equilibrada</button>
+          <button class="quiz-btn" onclick="selectOption(1, 'Performance')">Controle Nutricional / Fitness</button>
+          <button class="quiz-btn" onclick="selectOption(1, 'Rotina Familiar')">Organizar a Alimentação da Família</button>
+        </div>
+      </div>
+      <!-- Step 2 -->
+      <div class="quiz-step" id="step-2">
+        <h3>2. Quantas refeições você precisa resolver por semana?</h3>
+        <div class="quiz-options">
+          <button class="quiz-btn" onclick="selectOption(2, '5 Refeições (Almoços)')">5 refeições (Apenas Almoço)</button>
+          <button class="quiz-btn" onclick="selectOption(2, '10 Refeições (Almoço + Jantar)')">10 refeições (Almoço e Jantar)</button>
+          <button class="quiz-btn" onclick="selectOption(2, '15+ Refeições (Família / Completo)')">15+ refeições (Completo ou Casal)</button>
+        </div>
+      </div>
+      <!-- Step 3 / Result -->
+      <div class="quiz-step" id="step-3">
+        <h3 class="serif" style="font-size: 2rem; color: var(--verde-escuro);">Análise Concluída!</h3>
+        <p style="margin: 1rem 0 2rem;">Com base nas suas respostas, recomendamos o plano de organização semanal. Deixe seu contato para receber o diagnóstico completo via WhatsApp.</p>
+        <form id="quiz-form" onsubmit="handleQuizSubmit(event)">
+          <div class="form-group">
+            <label>Seu Nome</label>
+            <input type="text" id="quiz-name" required placeholder="Como gosta de ser chamado(a)?">
+          </div>
+          <div class="form-group">
+            <label>Seu WhatsApp</label>
+            <input type="tel" id="quiz-phone" required placeholder="(00) 00000-0000">
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%;">Ver Meu Plano Recomendado</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Plans / Pricing -->
+  <section class="section" id="planos">
+    <div class="section-title">
+      <span class="eyebrow">Planos Flexíveis</span>
+      <h2 class="serif">Escolha o nível de organização que você precisa</h2>
+    </div>
+    <div class="plans-grid">
+      <!-- Plan 1 -->
+      <div class="plan-card">
+        <div>
+          <h3>Plano Essencial</h3>
+          <p style="color:var(--cinza); font-size:0.9rem;">Ideal para quem quer resolver os almoços da semana de trabalho.</p>
+          <div class="plan-price">R$ 180 <span>/semana</span></div>
+          <ul class="plan-features">
+            <li>5 Refeições selecionadas</li>
+            <li>Cardápio equilibrado semanal</li>
+            <li>Entrega programada única</li>
+            <li>Suporte via WhatsApp</li>
+          </ul>
+        </div>
+        <button onclick="openModal('Essencial')" class="btn btn-outline" style="width:100%;">Assinar Essencial</button>
+      </div>
+      <!-- Plan 2 -->
+      <div class="plan-card featured">
+        <div class="badge-featured">Mais Vendido</div>
+        <div>
+          <h3>Plano Performance</h3>
+          <p style="color:var(--cinza); font-size:0.9rem;">Para quem busca rotina regrada com foco em objetivos específicos.</p>
+          <div class="plan-price">R$ 340 <span>/semana</span></div>
+          <ul class="plan-features">
+            <li>10 Refeições (Almoço + Jantar)</li>
+            <li>Ajuste de porções e macronutrientes</li>
+            <li>2 Entregas fracionadas (frescor máximo)</li>
+            <li>Acompanhamento de preferências</li>
+          </ul>
+        </div>
+        <button onclick="openModal('Performance')" class="btn btn-primary" style="width:100%;">Assinar Performance</button>
+      </div>
+      <!-- Plan 3 -->
+      <div class="plan-card">
+        <div>
+          <h3>Plano Família</h3>
+          <p style="color:var(--cinza); font-size:0.9rem;">Praticidade e nutrição em volume para casais ou famílias.</p>
+          <div class="plan-price">R$ 620 <span>/semana</span></div>
+          <ul class="plan-features">
+            <li>20 Refeições organizadas</li>
+            <li>Personalização de restrições familiares</li>
+            <li>Logística e entregas VIP</li>
+            <li>Gestor de conta dedicado</li>
+          </ul>
+        </div>
+        <button onclick="openModal('Família')" class="btn btn-outline" style="width:100%;">Assinar Família</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials / Prova Social -->
+  <section class="testimonials" id="depoimentos">
+    <div class="section-title">
+      <span class="eyebrow">Quem Confia</span>
+      <h2 class="serif">O que dizem nossos assinantes</h2>
+    </div>
+    <div class="testimonial-grid">
+      <div class="testimonial-card">
+        <p>"A Mesa em Dia mudou a dinâmica da minha casa. Não gastamos mais horas decidindo o que comer ou lavando louça à noite. O tempo livre que recuperei não tem preço."</p>
+        <div class="testimonial-author">
+          <div class="avatar" style="background-image: url('https://i.pravatar.cc/100?img=32'); background-size: cover;"></div>
+          <div>
+            <strong>Mariana S.</strong><br>
+            <small style="color:var(--cinza)">Gestora de Operações · Mãe</small>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <p>"Treino forte e precisava de consistência nos macros. Com o Plano Performance eu consegui manter a dieta sem falhar nenhum dia, mesmo com a rotina do trabalho insana."</p>
+        <div class="testimonial-author">
+          <div class="avatar" style="background-image: url('https://i.pravatar.cc/100?img=12'); background-size: cover;"></div>
+          <div>
+            <strong>Rafael M.</strong><br>
+            <small style="color:var(--cinza)">Engenheiro de Software</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-container">
+      <div>
+        <a href="#" class="logo" style="color:white; margin-bottom: 1rem;">Mesa <span style="color:var(--dourado)">em Dia</span></a>
+        <p style="opacity:0.8; font-size:0.9rem;">Solução de organização alimentar por assinatura. Menos decisões, mais tempo e vida saudável.</p>
+      </div>
+      <div>
+        <h4>Navegação</h4>
+        <ul style="list-style:none; opacity:0.8; font-size:0.9rem; margin-top:0.5rem; line-height:2;">
+          <li><a href="#como-funciona" style="color:white; text-decoration:none;">Como Funciona</a></li>
+          <li><a href="#planos" style="color:white; text-decoration:none;">Planos</a></li>
+          <li><a href="#diagnostico" style="color:white; text-decoration:none;">Diagnóstico de Rotina</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Atendimento</h4>
+        <p style="opacity:0.8; font-size:0.9rem; margin-top:0.5rem;">
+          WhatsApp: (86) 99999-0000<br>
+          Atendimento: Seg a Sex · 08h às 18h<br>
+          Teresina - PI
+        </p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Mesa em Dia. Todos os direitos reservados. Projeto Acadêmico / MBA Executivo.</p>
+    </div>
+  </footer>
+
+  <!-- Modal Lead / Checkout -->
+  <div class="modal" id="leadModal">
+    <div class="modal-content">
+      <button class="close-modal" onclick="closeModal()">&times;</button>
+      <h3 class="serif" style="font-size: 1.8rem; color: var(--verde-escuro); margin-bottom: 0.5rem;">Iniciar Assinatura</h3>
+      <p style="font-size: 0.9rem; color: var(--cinza); margin-bottom: 1.5rem;">Preencha os dados abaixo para personalizar o plano <strong id="selectedPlanName">Essencial</strong> com nosso time.</p>
+      <form onsubmit="handleFormSubmit(event)">
+        <div class="form-group">
+          <label>Nome Completo</label>
+          <input type="text" required placeholder="Digite seu nome">
+        </div>
+        <div class="form-group">
+          <label>WhatsApp</label>
+          <input type="tel" required placeholder="(00) 00000-0000">
+        </div>
+        <div class="form-group">
+          <label>Bairro / Região de Entrega</label>
+          <input type="text" required placeholder="Ex: Jockey, Teresina">
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">Finalizar via WhatsApp</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- JavaScript Nativo SPA & Interatividade -->
+  <script>
+    // Respostas do Quiz Interativo
+    const quizData = {};
+
+    function selectOption(step, value) {
+      if (step === 1) {
+        quizData.objetivo = value;
+        document.getElementById('step-1').classList.remove('active');
+        document.getElementById('step-2').classList.add('active');
+      } else if (step === 2) {
+        quizData.frequencia = value;
+        document.getElementById('step-2').classList.remove('active');
+        document.getElementById('step-3').classList.add('active');
+      }
+    }
+
+    function handleQuizSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('quiz-name').value;
+      const phone = document.getElementById('quiz-phone').value;
+      
+      const message = `Olá! Fiz o diagnóstico no site Mesa em Dia.%0A*Nome:* ${encodeURIComponent(name)}%0A*Objetivo:* ${encodeURIComponent(quizData.objetivo)}%0A*Frequência:* ${encodeURIComponent(quizData.frequencia)}`;
+      
+      // Simulação de redirecionamento para o WhatsApp do Comercial (SLA Zero)
+      window.open(`https://wa.me/5586999990000?text=${message}`, '_blank');
+    }
+
+    // Modal Control
+    function openModal(planName) {
+      document.getElementById('selectedPlanName').innerText = planName;
+      document.getElementById('leadModal').style.display = 'flex';
+    }
+
+    function closeModal() {
+      document.getElementById('leadModal').style.display = 'none';
+    }
+
+    function handleFormSubmit(e) {
+      e.preventDefault();
+      alert('Obrigado! Seu cadastro foi recebido com sucesso. Nosso consultor entrará em contato em minutos.');
+      closeModal();
+    }
+
+    // Fechar modal ao clicar fora do conteúdo
+    window.onclick = function(event) {
+      const modal = document.getElementById('leadModal');
+      if (event.target === modal) {
+        closeModal();
+      }
+    }
+  </script>
+</body>
+</html>
